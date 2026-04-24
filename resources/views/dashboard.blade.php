@@ -10,40 +10,43 @@
 
             
             <a href="{{ route('articles.create') }}"
-               class="bg-blue-500 text-gray px-4 py-2 rounded mb-6 inline-block">
+               style="background:#3b82f6; color:white; padding:10px 20px; border-radius:6px; display:inline-block; margin-bottom:20px; text-decoration:none;">
                  Créer un article
             </a>
 
-            
             @forelse(auth()->user()->articles()->with('type')->latest()->get() as $article)
-                <div class="bg-white p-6 rounded shadow mb-4">
-                    <h2 class="text-xl font-bold">{{ $article->title }}</h2>
-                    <p class="text-gray-500 text-sm">
+                <div style="background:white; padding:24px; border-radius:8px; box-shadow:0 1px 3px rgba(0,0,0,0.1); margin-bottom:16px;">
+                    <h2 style="font-size:1.25rem; font-weight:bold;">{{ $article->title }}</h2>
+                    <p style="color:#6b7280; font-size:0.875rem;">
                         Type : <strong>{{ $article->type->name }}</strong> |
                         {{ $article->created_at->format('d/m/Y') }}
                     </p>
                     @if($article->image)
                         <img src="{{ asset('storage/' . $article->image) }}"
                              alt="couverture"
-                             class="w-48 h-32 object-cover my-2 rounded">
+                             style="width:200px; height:130px; object-fit:cover; border-radius:6px; margin:10px 0;">
                     @endif
-                    <p class="mt-2">{{ Str::limit($article->content, 150) }}</p>
-                    <div class="mt-4 flex gap-2">
+                    <p style="margin-top:8px;">{{ Str::limit($article->content, 150) }}</p>
+
+                   
+                    <div style="display:flex; gap:10px; margin-top:16px;">
                         <a href="{{ route('articles.edit', $article) }}"
-                           class="bg-yellow-400 text-white px-3 py-1 rounded">
-                            Modifier
+                           style="background:#f59e0b; color:white; padding:8px 16px; border-radius:6px; text-decoration:none;">
+                             Modifier
                         </a>
                         <form action="{{ route('articles.destroy', $article) }}" method="POST">
                             @csrf
                             @method('DELETE')
-                            <button class="bg-red-500 text-white px-3 py-1 rounded">
-                                Supprimer
+                            <button type="submit"
+                                    style="background:#ef4444; color:white; padding:8px 16px; border-radius:6px; border:none; cursor:pointer;"
+                                    onclick="return confirm('Supprimer cet article ?')">
+                                 Supprimer
                             </button>
                         </form>
                     </div>
                 </div>
             @empty
-                <div class="bg-white p-6 rounded shadow text-gray-500">
+                <div style="background:white; padding:24px; border-radius:8px; color:#6b7280;">
                     Vous n'avez pas encore d'articles. Créez votre premier article !
                 </div>
             @endforelse
